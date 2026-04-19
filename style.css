@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #232526, #414345);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 750px;
+  padding: 20px;
+  position: relative;
+}
+
+.clock {
+  width: 100%;
+  min-height: 260px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(180, 255, 0, 0.25);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  padding: 35px 20px;
+}
+
+.container::before {
+  content: "";
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(135deg, #b4ff00, #7fff00);
+  border-radius: 24px;
+  position: absolute;
+  left: -45px;
+  top: -45px;
+  z-index: -1;
+  filter: blur(6px);
+  opacity: 0.85;
+}
+
+.container::after {
+  content: "";
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(135deg, #d4ff32, #9dff00);
+  border-radius: 50%;
+  position: absolute;
+  right: -35px;
+  bottom: -45px;
+  z-index: -1;
+  filter: blur(6px);
+  opacity: 0.85;
+}
+
+.clock span {
+  font-size: 82px;
+  font-weight: 700;
+  width: 120px;
+  display: inline-block;
+  text-align: center;
+  position: relative;
+  color: #b4ff00;
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(180, 255, 0, 0.55);
+}
+
+.clock span:nth-child(2),
+.clock span:nth-child(4) {
+  width: auto;
+  font-size: 72px;
+  margin-bottom: 18px;
+}
+
+.clock span::after {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(212, 255, 50, 0.8);
+}
+
+#hrs::after {
+  content: "HOURS";
+}
+
+#mins::after {
+  content: "MINUTES";
+}
+
+#secs::after {
+  content: "SECONDS";
+}
+
+@media (max-width: 768px) {
+  .clock {
+    min-height: auto;
+    padding: 30px 15px;
+    gap: 8px;
+  }
+
+  .clock span {
+    font-size: 56px;
+    width: 85px;
+  }
+
+  .clock span:nth-child(2),
+  .clock span:nth-child(4) {
+    font-size: 48px;
+    margin-bottom: 14px;
+  }
+
+  .clock span::after {
+    font-size: 11px;
+    bottom: -18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .clock {
+    padding: 25px 10px;
+    gap: 5px;
+    border-radius: 18px;
+  }
+
+  .clock span {
+    font-size: 38px;
+    width: 58px;
+  }
+
+  .clock span:nth-child(2),
+  .clock span:nth-child(4) {
+    font-size: 34px;
+    margin-bottom: 10px;
+  }
+
+  .clock span::after {
+    font-size: 9px;
+    bottom: -14px;
+  }
+
+  .container::before,
+  .container::after {
+    width: 110px;
+    height: 110px;
+  }
+}
